@@ -4,7 +4,7 @@ title: '#4471 · two date defects'
 owner: support desk
 status: known
 reviewed: 2026-12-10
-signature: 'Piotr Konieczny'
+signature: 'v1.eyJzdWIiOiIzMDU2IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY5MDkzNDgsImV4cCI6MTc5Njk5NTc0OH0.tt1x1bf4v_rk2eOiLShm73DzhbVQ-I4psYWvrwX0D8w'
 ---
 
 <script>
@@ -41,6 +41,12 @@ report, even when intake tagged it as `parser`.
 The reports listed as one-day moves in `desk-notes.json` stay with the cause assigned from
 tenant configuration. They are not a third cause. Intake tags also disagree with the tenant-based
 classification, so do not use them to split the ticket.
+
+The configured grouping does not explain each one-day symptom. Preserve those five reports for
+follow-up rather than claiming the parser fix proves every symptom is resolved.
+
+For new reports, use [cause-based triage](/kb/triage/dedupe), as recorded in
+[decision 0002](/kb/decisions/0002-dedupe-by-cause), not subject matching.
 
 ## Engineering update
 

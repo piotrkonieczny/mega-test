@@ -1,0 +1,1 @@
+export{n as component}from"../chunks/DNlt5TFx.js";

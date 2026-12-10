@@ -4,7 +4,7 @@
   import { groupByCause, readAs, ticketCause, uniqueById, type Report } from '#lib/kb/causes';
   import { tenantOf } from '#lib/kb/locales';
 
-let { ticket, issues = {} }: { ticket: number; issues?: Record<string, { number: number; url: string }> } = $props();
+  let { ticket, issues = {} }: { ticket: number; issues?: Record<string, { number: number; url: string }> } = $props();
 
   const merged = $derived(uniqueById(reports as Report[]).filter((r) => r.mergedInto === ticket));
   const groups = $derived(groupByCause(merged, tenantOf));

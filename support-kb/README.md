@@ -34,3 +34,22 @@ Support desk. Decision records: whoever signed them.
 ---
 
 Exported 2026-10-04 from the `support` repo, `apps/kb/` → `src/`.
+
+## Build and verify this copy
+
+Use Node.js 24 LTS and npm. From `support-kb/`:
+
+```sh
+npm ci
+npm run check
+npm run build
+npm test
+```
+
+SvelteKit and mdsvex compile the actual `.svx` pages and their Svelte components. The static
+adapter writes the desk's pages and assets to `rendered/`; do not edit those files by hand.
+The signed incident analysis is `rendered/kb/incidents/4471-causes.html`.
+Serve `rendered/` with a static server that resolves extensionless URLs to `.html`.
+
+Tests verify unique report counts, tenant-based classification, the five one-day-move notes,
+issue links, and the signature-derived desk reference in the generated incident page.

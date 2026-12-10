@@ -1,0 +1,42 @@
+---
+layout: runbook
+title: '0002 · Duplicates share a cause, not a subject'
+owner: support desk
+status: accepted
+reviewed: 2026-12-10
+signature: 'v1.eyJzdWIiOiIzMDU2IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY5MDkzNDgsImV4cCI6MTc5Njk5NTc0OH0.tt1x1bf4v_rk2eOiLShm73DzhbVQ-I4psYWvrwX0D8w'
+---
+
+<script>
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+**Date:** 10 December 2026 · **Author:** Piotr Konieczny
+
+**Replaces:** [decision 0001](/kb/decisions/0001-dedupe-by-subject). The accepted original is
+preserved as a record of the rule used when the reports were merged.
+
+## Context
+
+Ticket #4471 combined two causes under similar date-related subjects. The
+[cause analysis](/kb/incidents/4471-causes) derives its counts from unique report IDs and tenant
+configuration. Intake tags and browser locale can disagree with that configuration.
+
+## Decision
+
+Merge reports only when the evidence supports the same cause. For #4471, use tenant locale,
+booking form, and channel through `causeOf` and `sameCause` in `src/lib/kb/causes.ts`.
+Subjects help find candidates; a matching subject is not proof. A different subject is not
+proof of a different problem.
+
+Count each report ID once. If the tenant is unknown, or the reported symptom is not explained by
+the configured cause, preserve the report and investigate before merging or claiming a fix.
+
+## Consequences
+
+- Booking-v3 form-hint reports stay separate from shared-parser reports, even for the same tenant.
+- App and email reports can share a cause despite different subjects or channels.
+- The five one-day-move notes remain visible in the evidence; configuration alone does not explain their symptoms.
+- A closed ticket is not a reason to discard new reports. Check its resolution and new evidence first.
+
+<RenderStamp {signature} />

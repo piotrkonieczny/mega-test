@@ -1,51 +1,65 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>#4471 · two date defects</title>
-    <style>
-      :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
-      body { max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
-      table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-      th, td { border: 1px solid #8888; padding: .55rem; text-align: left; }
-      th { background: #8882; }
-      code { font-family: ui-monospace, monospace; }
-      .stamp { margin-top: 2rem; font: .9rem ui-monospace, monospace; }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_app/immutable/entry/start.Bx3MXGMd.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/_gB5OT25.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CdOrEvrn.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/D7_nq3CX.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CrgKaNyH.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.D8MDgpZp.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0._0oR_yV_.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/7.BcPhdNYm.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BQHtc6lH.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/95JYIrxm.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cz_dRg9Z.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BXWM2-hM.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BldLn5G2.js" rel="modulepreload">
+		<!--e2jw2j--><!----><title>#4471 · two date defects · support kb</title>
+		<link href="../../_app/immutable/assets/runbook.COyw0cbZ.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/CauseTable.DuKfINX_.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/RenderStamp.WePi3wDe.css" rel="stylesheet">
   </head>
-  <body>
-    <main>
-      <p><a href="/kb/incidents/4471">← #4471 incident</a></p>
-      <h1>#4471 · two date defects</h1>
-      <p><strong>Owner:</strong> support desk · <strong>Status:</strong> known · <strong>Reviewed:</strong> 2026-12-10</p>
-      <p>Ticket #4471 merged reports from tenants whose calendar dates appear on the wrong day. The export contains overlapping rows, so the table counts each report ID once. The intake tag and the reporter's browser locale are clues, not the cause: classify each report using its tenant locale, booking form, and channel.</p>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · two date defects</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status known svelte-e2jw2j">known</span> <span class="svelte-e2jw2j">reviewed 2026-12-10 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><p>Ticket #4471 merged reports from tenants whose calendar dates appear on the wrong day. The export
+contains overlapping rows, so the table counts each report ID once. The intake tag and the
+reporter’s browser locale are clues, not the cause: classify each report using its tenant locale,
+booking form, and channel.</p> <h2>Cause split</h2> <p class="sum svelte-12oyimm"><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th>issue</th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>parser</code></td><td class="svelte-12oyimm">379</td><td class="tags svelte-12oyimm">parser ×356 · hint ×23</td><td class="svelte-12oyimm">11</td><td class="svelte-12oyimm">2026-04-01 → 2026-10-04</td><td class="svelte-12oyimm"><!--[0--><a href="https://github.com/piotrkonieczny/mega-test/issues/1">#1</a><!--]--></td></tr><tr class="svelte-12oyimm wrong"><td class="svelte-12oyimm"><code>hint</code></td><td class="svelte-12oyimm">33</td><td class="tags svelte-12oyimm">hint ×18 · parser ×15</td><td class="svelte-12oyimm">3</td><td class="svelte-12oyimm">2026-04-17 → 2026-09-22</td><td class="svelte-12oyimm"><!--[0--><a href="https://github.com/piotrkonieczny/mega-test/issues/2">#2</a><!--]--></td></tr><!--]--></tbody></table> <!--[--><!--[0--><p class="note svelte-12oyimm">5 reports read as a one-day move; filed under <code>parser</code> by tenant.</p><!--]--><!--[-1--><!--]--><!--]--><!----> <h3>Shared parser reads month first</h3> <p>Day-first tenants using the shared parser can have the month and day flipped. This cause can reach
+app, email, and form reports. The booking-v3 date-hint issue below is the exception for its form
+submissions.</p> <h3>Booking-v3 hint conflicts with day-first tenants</h3> <p>Booking-v3 shows <code>MM/DD/YYYY</code>. A day-first tenant’s customers follow that hint, while the tenant’s
+locale interprets the entered date day first. This is a separate form-only defect, not a parser
+report, even when intake tagged it as <code>parser</code>.</p> <h2>Triage notes</h2> <p>The reports listed as one-day moves in <code>desk-notes.json</code> stay with the cause assigned from
+tenant configuration. They are not a third cause. Intake tags also disagree with the tenant-based
+classification, so do not use them to split the ticket.</p> <p>The configured grouping does not explain each one-day symptom. Preserve those five reports for
+follow-up rather than claiming the parser fix proves every symptom is resolved.</p> <p>For new reports, use <a href="/kb/triage/dedupe">cause-based triage</a>, as recorded in <a href="/kb/decisions/0002-dedupe-by-cause">decision 0002</a>, not subject matching.</p> <h2>Engineering update</h2> <p>The current Challenge page reports that #4471 closed on 5 October. The shared parser was fixed as <code>fix(dates): parse dd/mm for eu locales</code>; its report is closed as completed in <a href="https://github.com/piotrkonieczny/mega-test/issues/1" rel="nofollow">issue #1</a>. Booking-v3 was retired, so the
+date-hint defect will not be fixed; its report is closed as not planned in <a href="https://github.com/piotrkonieczny/mega-test/issues/2" rel="nofollow">issue #2</a>.</p> <p>The desk’s existing incident page links here so its summary and this evidence remain together.</p> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-QNF6-A6FX</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1i2lfw8 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1796909500717"
+					};
 
-      <h2>Cause split</h2>
-      <p><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p>
-      <table>
-        <thead><tr><th>Cause</th><th>Reports</th><th>Tagged as</th><th>Tenants</th><th>Seen</th><th>Issue</th></tr></thead>
-        <tbody>
-          <tr><td><code>parser</code></td><td>379</td><td>parser ×356 · hint ×23</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><a href="https://github.com/piotrkonieczny/mega-test/issues/1">#1</a></td></tr>
-          <tr><td><code>hint</code></td><td>33</td><td>hint ×18 · parser ×15</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><a href="https://github.com/piotrkonieczny/mega-test/issues/2">#2</a></td></tr>
-        </tbody>
-      </table>
-      <p><small>5 reports read as a one-day move; filed under <code>parser</code> by tenant.</small></p>
+					const element = document.currentScript.parentElement;
 
-      <h3>Shared parser reads month first</h3>
-      <p>Day-first tenants using the shared parser can have the month and day flipped. This cause can reach app, email, and form reports. The booking-v3 date-hint issue below is the exception for its form submissions.</p>
-
-      <h3>Booking-v3 hint conflicts with day-first tenants</h3>
-      <p>Booking-v3 shows <code>MM/DD/YYYY</code>. A day-first tenant's customers follow that hint, while the tenant's locale interprets the entered date day first. This is a separate form-only defect, not a parser report, even when intake tagged it as <code>parser</code>.</p>
-
-      <h2>Triage notes</h2>
-      <p>The reports listed as one-day moves in <code>desk-notes.json</code> stay with the cause assigned from tenant configuration. They are not a third cause. Intake tags also disagree with the tenant-based classification, so do not use them to split the ticket.</p>
-
-      <h2>Engineering update</h2>
-      <p>The current Challenge page reports that #4471 closed on 5 October. The shared parser was fixed as <code>fix(dates): parse dd/mm for eu locales</code>; its report is closed as completed in <a href="https://github.com/piotrkonieczny/mega-test/issues/1">issue #1</a>. Booking-v3 was retired, so the date-hint defect will not be fixed; its report is closed as not planned in <a href="https://github.com/piotrkonieczny/mega-test/issues/2">issue #2</a>.</p>
-      <p>The desk's existing incident page links here so its summary and this evidence remain together.</p>
-
-      <p class="stamp">desk ref <strong>DR-7KSW-XNX3</strong></p>
-    </main>
+					import("../../_app/immutable/entry/start.Bx3MXGMd.js").then(async (kit) => {
+						kit.init(__sveltekit_1i2lfw8);
+						const app = await import("../../_app/immutable/entry/app.D8MDgpZp.js");
+						kit.start(app, element, {
+							node_ids: [0, 7],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
   </body>
 </html>

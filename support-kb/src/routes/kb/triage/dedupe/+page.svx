@@ -3,7 +3,7 @@ layout: runbook
 title: 'Triage: duplicate reports'
 owner: support desk
 status: accepted
-reviewed: 2024-06-11
+reviewed: 2026-12-10
 ---
 
 <script>
@@ -16,16 +16,18 @@ and merge every duplicate into it, so engineering sees one thread with a count.
 
 ## The rule
 
-A report is a duplicate when its **subject line matches** the subject of an open ticket
-([decision 0001](/kb/decisions/0001-dedupe-by-subject)):
+A report is a duplicate when the evidence supports the **same cause**, not merely a matching
+subject ([decision 0002](/kb/decisions/0002-dedupe-by-cause), replacing
+[decision 0001](/kb/decisions/0001-dedupe-by-subject)):
 
-1. lowercase the subject and strip punctuation;
-2. look for an open ticket with the same subject;
-3. found one: merge the report into it. None: open a new ticket.
+1. Read the report and look up the tenant's configured locale and booking form.
+2. For #4471, compare causes using the tenant configuration and channel, not browser locale or intake tag.
+3. Merge only when the cause matches; otherwise keep the reports separate. Count each report ID once.
+4. Check closed-ticket resolutions before treating a new report as already fixed.
 
 <Callout>
-Matching on subject is fast and needs no reading. During an incident that matters more than
-anything else.
+Subject lines help find candidate tickets. They do not decide whether the underlying problem is
+the same. See the [#4471 cause analysis](/kb/incidents/4471-causes) for the two date defects.
 </Callout>
 
 ## Try it
@@ -34,4 +36,5 @@ anything else.
 
 ## When you are unsure
 
-Merge. Splitting a ticket later is cheaper than two engineers chasing the same bug.
+Keep the reports separate while you investigate. An unknown tenant does not establish a cause,
+and a one-day-move symptom needs follow-up even when configuration places it in a known group.

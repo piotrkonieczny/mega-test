@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_app/immutable/entry/start.Bx3MXGMd.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/_gB5OT25.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CdOrEvrn.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/D7_nq3CX.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CrgKaNyH.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.D8MDgpZp.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0._0oR_yV_.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/8.Cpwkgnbo.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BCfmhrOP.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/95JYIrxm.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BXWM2-hM.js" rel="modulepreload">
+		<!--e2jw2j--><!----><title>Triage: duplicate reports · support kb</title>
+		<link href="../../_app/immutable/assets/runbook.COyw0cbZ.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/_page.4IUyInvY.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">Triage: duplicate reports</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status accepted svelte-e2jw2j">accepted</span> <span class="svelte-e2jw2j">reviewed 2026-12-10 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><p>A busy morning brings hundreds of reports about the same thing. We keep one ticket per issue
+and merge every duplicate into it, so engineering sees one thread with a count.</p> <h2>The rule</h2> <p>A report is a duplicate when the evidence supports the <strong>same cause</strong>, not merely a matching
+subject (<a href="/kb/decisions/0002-dedupe-by-cause">decision 0002</a>, replacing <a href="/kb/decisions/0001-dedupe-by-subject">decision 0001</a>):</p> <ol><li>Read the report and look up the tenant’s configured locale and booking form.</li> <li>For #4471, compare causes using the tenant configuration and channel, not browser locale or intake tag.</li> <li>Merge only when the cause matches; otherwise keep the reports separate. Count each report ID once.</li> <li>Check closed-ticket resolutions before treating a new report as already fixed.</li></ol> <aside class="note svelte-17bri61"><!---->Subject lines help find candidate tickets. They do not decide whether the underlying problem is
+the same. See the [#4471 cause analysis](/kb/incidents/4471-causes) for the two date defects.<!----></aside><!----> <h2>Try it</h2> <div class="try svelte-gq0h2h"><!--[--><fieldset class="svelte-gq0h2h"><legend>report A</legend> <select aria-label="tenant"><!--[--><option selected="">alder.physio</option><option>copper.studio</option><option>harbour.dental</option><option>kettle.books</option><option>lantern.row</option><option>long.table</option><option>morrow.tax</option><option>nine.lanterns</option><option>pale.harbour</option><option>ridge.clinic</option><option>stone.and.sons</option><!--]--></select> <select aria-label="channel"><!--[--><option>app</option><option>email</option><option selected="">form</option><!--]--></select> <input value="Booking on the wrong date" aria-label="subject"/> <code>hint</code></fieldset><fieldset class="svelte-gq0h2h"><legend>report B</legend> <select aria-label="tenant"><!--[--><option>alder.physio</option><option>copper.studio</option><option>harbour.dental</option><option selected="">kettle.books</option><option>lantern.row</option><option>long.table</option><option>morrow.tax</option><option>nine.lanterns</option><option>pale.harbour</option><option>ridge.clinic</option><option>stone.and.sons</option><!--]--></select> <select aria-label="channel"><!--[--><option>app</option><option>email</option><option selected="">form</option><!--]--></select> <input value="Booking on the wrong date" aria-label="subject"/> <code>parser</code></fieldset><!--]--> <p class="verdict svelte-gq0h2h">different causes — keep apart</p></div> <table><thead><tr><th>case</th><th>same subject</th><th>same cause</th></tr></thead><tbody><!--[--><tr><td>app vs email, same tenant</td><td>no</td><td class="svelte-gq0h2h dup">yes</td></tr><tr><td>same subject, same tenant, different channel</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><tr><td>same subject, same channel, different tenant</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><tr><td>different subject, same way in</td><td>no</td><td class="svelte-gq0h2h dup">yes</td></tr><tr><td>no tenant on file</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><!--]--></tbody></table><!----> <h2>When you are unsure</h2> <p>Keep the reports separate while you investigate. An unknown tenant does not establish a cause,
+and a one-day-move symptom needs follow-up even when configuration places it in a known group.</p><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1i2lfw8 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1796909500717"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.Bx3MXGMd.js").then(async (kit) => {
+						kit.init(__sveltekit_1i2lfw8);
+						const app = await import("../../_app/immutable/entry/app.D8MDgpZp.js");
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
