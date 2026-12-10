@@ -42,9 +42,14 @@ The reports listed as one-day moves in `desk-notes.json` stay with the cause ass
 tenant configuration. They are not a third cause. Intake tags also disagree with the tenant-based
 classification, so do not use them to split the ticket.
 
-## Follow-up
+## Engineering update
 
-The merged ticket now has separate issues for the shared parser and the booking-v3 date hint. The
-desk's existing incident page links here so its summary and this evidence remain together.
+The current Challenge page reports that #4471 closed on 5 October. The shared parser was fixed as
+`fix(dates): parse dd/mm for eu locales`; its report is closed as completed in
+[issue #1](https://github.com/piotrkonieczny/mega-test/issues/1). Booking-v3 was retired, so the
+date-hint defect will not be fixed; its report is closed as not planned in
+[issue #2](https://github.com/piotrkonieczny/mega-test/issues/2).
+
+The desk's existing incident page links here so its summary and this evidence remain together.
 
 <RenderStamp {signature} />
