@@ -1,0 +1,37 @@
+---
+layout: runbook
+title: '#4471 · two date defects'
+owner: support desk
+status: known
+reviewed: 2026-09-30
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+</script>
+
+Since April, people have reported dates landing on the wrong day. The export contains reports
+merged into #4471, but they do not all share one cause. See the
+[cause split](/kb/incidents/4471-causes) before treating this as one fix.
+
+The shared date parser affects day-first tenants. A separate issue affects day-first tenants
+using booking-v3, whose form tells people to enter month first. The table below derives the split
+from tenant configuration and unique report IDs.
+
+## What was merged
+
+<CauseTable ticket={4471} issues={{
+  parser: { number: 1, url: 'https://github.com/piotrkonieczny/mega-test/issues/1' },
+  hint: { number: 2, url: 'https://github.com/piotrkonieczny/mega-test/issues/2' },
+}} />
+
+## Since April
+
+<QueueTimeline ticket={4471} />
+
+## Lessons
+
+- A large merged ticket can contain more than one cause. Check tenant locale and form before splitting.
+- Count unique report IDs; export pages can overlap.
+- Write the page while the queue is still in your head.

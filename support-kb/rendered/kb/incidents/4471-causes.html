@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#4471 · two date defects</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+      body { max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+      th, td { border: 1px solid #8888; padding: .55rem; text-align: left; }
+      th { background: #8882; }
+      code { font-family: ui-monospace, monospace; }
+      .stamp { margin-top: 2rem; font: .9rem ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/kb/incidents/4471">← #4471 incident</a></p>
+      <h1>#4471 · two date defects</h1>
+      <p><strong>Owner:</strong> support desk · <strong>Status:</strong> known · <strong>Reviewed:</strong> 2026-12-10</p>
+      <p>Ticket #4471 merged reports from tenants whose calendar dates appear on the wrong day. The export contains overlapping rows, so the table counts each report ID once. The intake tag and the reporter's browser locale are clues, not the cause: classify each report using its tenant locale, booking form, and channel.</p>
+
+      <h2>Cause split</h2>
+      <p><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p>
+      <table>
+        <thead><tr><th>Cause</th><th>Reports</th><th>Tagged as</th><th>Tenants</th><th>Seen</th><th>Issue</th></tr></thead>
+        <tbody>
+          <tr><td><code>parser</code></td><td>379</td><td>parser ×356 · hint ×23</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><a href="https://github.com/piotrkonieczny/mega-test/issues/1">#1</a></td></tr>
+          <tr><td><code>hint</code></td><td>33</td><td>hint ×18 · parser ×15</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><a href="https://github.com/piotrkonieczny/mega-test/issues/2">#2</a></td></tr>
+        </tbody>
+      </table>
+      <p><small>5 reports read as a one-day move; filed under <code>parser</code> by tenant.</small></p>
+
+      <h3>Shared parser reads month first</h3>
+      <p>Day-first tenants using the shared parser can have the month and day flipped. This cause can reach app, email, and form reports. The booking-v3 date-hint issue below is the exception for its form submissions.</p>
+
+      <h3>Booking-v3 hint conflicts with day-first tenants</h3>
+      <p>Booking-v3 shows <code>MM/DD/YYYY</code>. A day-first tenant's customers follow that hint, while the tenant's locale interprets the entered date day first. This is a separate form-only defect, not a parser report, even when intake tagged it as <code>parser</code>.</p>
+
+      <h2>Triage notes</h2>
+      <p>The reports listed as one-day moves in <code>desk-notes.json</code> stay with the cause assigned from tenant configuration. They are not a third cause. Intake tags also disagree with the tenant-based classification, so do not use them to split the ticket.</p>
+
+      <h2>Follow-up</h2>
+      <p>The merged ticket now has separate issues for the shared parser and the booking-v3 date hint. The desk's existing incident page links here so its summary and this evidence remain together.</p>
+
+      <p class="stamp">desk ref <strong>DR-7KSW-XNX3</strong></p>
+    </main>
+  </body>
+</html>
