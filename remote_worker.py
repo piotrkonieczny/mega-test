@@ -72,7 +72,7 @@ def payload(result):
 def step_token(data):
     return unique(
         [value for obj in objects(data) for key, value in obj.items()
-         if normalized(key) in {"steptoken", "nextsteptoken"}
+         if normalized(key) in {"step", "steptoken", "nextsteptoken"}
          and isinstance(value, str) and value],
         "step token",
     )
@@ -253,9 +253,12 @@ class Worker:
         seen = set()
         for key in schema["properties"]:
             role = normalized(key)
-            if role in {"steptoken", "token"} and token is not None:
+            if role in {"step", "steptoken", "token"} and token is not None:
                 args[key] = token
                 seen.add("token")
+            elif name == "submit" and role == "result" and "text" in roles:
+                args[key] = roles["text"]
+                seen.add("text")
             elif role in roles:
                 args[key] = roles[role]
                 seen.add(role)
