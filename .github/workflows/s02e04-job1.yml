@@ -1,0 +1,37 @@
+name: Private remote job1
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: s02e04-job1
+  cancel-in-progress: false
+
+jobs:
+  remote-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read worker source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            remote_worker.py
+          sparse-checkout-cone-mode: false
+      - name: Run privately
+        env:
+          S02E04_JOB1_URL: ${{ secrets.S02E04_JOB1_URL }}
+          S02E04_RESULT_KEY: ${{ secrets.S02E04_RESULT_KEY }}
+        run: python3 remote_worker.py
+      - name: Preserve encrypted result
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: private-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: private-result.enc.json
+          if-no-files-found: ignore
+          retention-days: 1
